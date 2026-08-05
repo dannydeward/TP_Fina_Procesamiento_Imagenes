@@ -104,9 +104,4 @@ python main.py
 Las imágenes editadas se almacenan automáticamente en la carpeta
 `output/`.
 
-## Autor
 
-Danny Ramírez
-
-Proyecto académico desarrollado para la asignatura de Procesamiento de
-Imágenes, aplicando conceptos de Programación Orientada a Objetos.
