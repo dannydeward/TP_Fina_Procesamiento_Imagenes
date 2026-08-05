@@ -1,34 +1,112 @@
-Proyecto de  de mini photoshop 
+# Mini Photoshop - Procesamiento de Imágenes (Python)
 
-Funciones disponibles
+equipo: Sabrina soria y Danny Ramirez 
 
-El editor cuenta con las siguientes herramientas:
+## Descripción
 
-1. Escala de grises:  Convierte una imagen a blanco y negro manteniendo el formato RGB para compatibilidad con los demás filtros.
-2. Rotación: Permite girar una imagen indicando el ángulo deseado. Ejemplo:  Ingrese ángulo: 90
-3. Blur (Desenfoque): Aplica un efecto de desenfoque gaussiano. Permite controlar la intensidad mediante un radio. Ejemplo: Radio blur: 5
-4. Ajuste de brillo: Modifica la iluminación de la imagen, ejemplo: Factor brillo:1.2
+Mini Photoshop es una aplicación de consola desarrollada en Python para
+realizar operaciones básicas de edición de imágenes utilizando
+Programación Orientada a Objetos (POO).
 
-Valores:
+El proyecto permite cargar una imagen, aplicar distintos filtros y
+guardar el resultado. Además incorpora un modo de edición múltiple que
+permite combinar varios filtros sobre una misma imagen.
 
-Menor a 1 → oscurece
-Mayor a 1 → aumenta luminosidad.
+## Características
 
-5. Ajuste de contraste: Permite aumentar o disminuir la diferencia entre zonas claras y oscuras. Ejemplo:  Factor  contraste:  1.3
+-   Escala de grises
+-   Rotación
+-   Blur (desenfoque)
+-   Ajuste de brillo
+-   Ajuste de contraste
+-   Espejo horizontal
+-   Eliminación de fondo
+-   Fondo borroso con sujeto nítido
+-   Autoedición
+-   Filtros simultáneos
+-   Vista previa de cambios
+-   Deshacer último filtro
+-   Reset de imagen
 
-6. Espejo horizontal:  Invierte la imagen horizontalmente.
+## Estructura del proyecto
 
-7. Eliminación de fondo:  Utiliza inteligencia artificial mediante rembg para separar el objeto/persona del fondo.
-Salida:  Imagen PNG con transparencia.
-8. Fondo borroso: Genera un efecto tipo fotografía profesional: Fondo desenfocado.Persona u objeto principal enfocado.
-9. Autoedición con IA: Aplica automáticamente una mejora general:
+    TP_Fina_Procesamiento_Imagenes/
+    │
+    ├── core/
+    │   ├── __init__.py
+    │   ├── editor.py
+    │   ├── filters.py
+    │   ├── io_utils.py
+    │   └── exceptions.py
+    │
+    ├── imagen original/
+    ├── output/
+    ├── test/
+    ├── main.py
+    └── README.md
 
-Aumento de brillo.
-Mejora de contraste.
-Incremento de color.
-Mayor nitidez.
+## Arquitectura
 
-Pensado como una función similar a los filtros automáticos presentes en aplicaciones móviles.
+### ImageEditor
 
-10. Reset: Restaura la imagen al estado original cargado.
+Administra la imagen cargada, aplica filtros, guarda resultados y
+permite restaurar la imagen original.
 
+### Filtros
+
+Cada filtro está implementado como una clase independiente con un método
+`aplicar()`.
+
+### MenuEditor
+
+Controla el modo de filtros simultáneos, permitiendo aplicar varios
+filtros consecutivos, visualizar resultados, deshacer cambios y
+finalizar la edición.
+
+## Modos de edición
+
+### 1. Manual
+
+Permite aplicar un único filtro sobre la imagen original. Después de
+guardar el resultado, la imagen vuelve a su estado inicial.
+
+### 2. Autoedición
+
+Aplica automáticamente una combinación predefinida de filtros para
+mejorar la imagen.
+
+### 3. Filtros simultáneos
+
+Permite crear una edición personalizada aplicando varios filtros
+consecutivos. Incluye: - Vista previa. - Historial de cambios. -
+Deshacer último filtro. - Cancelar edición. - Guardar resultado final.
+
+## Tecnologías
+
+-   Python 3
+-   Pillow (PIL)
+-   rembg
+
+## Instalación
+
+``` bash
+pip install pillow rembg
+```
+
+## Ejecución
+
+``` bash
+python main.py
+```
+
+## Salida
+
+Las imágenes editadas se almacenan automáticamente en la carpeta
+`output/`.
+
+## Autor
+
+Danny Ramírez
+
+Proyecto académico desarrollado para la asignatura de Procesamiento de
+Imágenes, aplicando conceptos de Programación Orientada a Objetos.
