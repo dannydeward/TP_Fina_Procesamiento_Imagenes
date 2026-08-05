@@ -1,7 +1,7 @@
 import os
-from core.editor import ImageEditor
+from core.editor import ImageEditor, MenuEditor, EditorMultiple
 import sys
-
+from core.filters import *
 
 def mostrar_menu():
     print("\n--- MENU DE OPCIONES ---")
@@ -21,7 +21,6 @@ def mostrar_menu():
 def guardar_resultado(editor, nombre_filtro):
     nombre = f"output/{nombre_filtro}.png"
     editor.save(nombre)
-    editor.reset()
     print(f"Imagen guardada en: {nombre}")
 
 
@@ -34,136 +33,150 @@ def pedir_ruta_imagen():
         ruta = ruta.strip().strip("\"'")
         ruta = os.path.normpath(ruta)
 
-        print("RUTA RECIBIDA:", repr(ruta))
-        print("EXISTE:", os.path.isfile(ruta))
-
         if os.path.isfile(ruta):
             return ruta
-
-        print("❌ No se encontró la imagen. Verifique la ruta.")
 
 
 def main():
 
-    # Pedir imagen al usuario
     ruta = pedir_ruta_imagen()
 
-    # Crear carpeta de salida
     if not os.path.exists("output"):
         os.makedirs("output")
 
-    # Crear editor
     editor = ImageEditor(ruta)
-    contador = 1
 
-    print("\nImagen cargada correctamente.")
-
-    print("\n¿Modo de edición?")
-    print("1 - Manual")
-    print("2 - Autoedición (IA)")
-
-    modo = input("Selecciona una opción: ")
-
-    if modo == "2":
-        editor.apply_autoedicion()
-        contador = guardar_resultado(editor, "IA")
+    # Menu
 
 
     while True:
 
-        mostrar_menu()
+        print("\nImagen cargada correctamente.")
 
-        opcion = input("Elige una opción: ")
+        print("\n¿Modo de edición?")
+        print("1 - Manual")
+        print("2 - Autoedición (IA)")
+        print("3 - Filtros simultáneos")
+        print("0 - Salir")
 
+        modo = input("Selecciona una opción: ")
 
-        if opcion == "1":
+        # Modo Manual
+        
 
-            editor.apply_grayscale()
-            contador = guardar_resultado(editor, "escala de Grises")
-            print("Escala de grises aplicada.")
+        if modo == "1":
 
+            while True:
 
-        elif opcion == "2":
+                mostrar_menu()
 
-            angulo = float(input("Ingrese ángulo (ej 90): "))
-            editor.apply_rotate(angulo)
-            contador = guardar_resultado(editor, "Rotar")
-            print("Rotación aplicada.")
+                opcion = input("Elige una opción: ")
 
+                if opcion == "1":
 
-        elif opcion == "3":
+                    editor.apply_grayscale()
+                    guardar_resultado(editor, "Escala de Grises")
+                    editor.reset()
 
-            radio = float(input("Ingrese radio blur(valores de 1 a 20) (ej 5): "))
-            editor.apply_blur(radio)
-            contador = guardar_resultado(editor, "Blur")
-            print("Blur aplicado.")
+                elif opcion == "2":
 
+                    angulo = float(input("Ingrese ángulo ejemp:90: "))
+                    editor.apply_rotate(angulo)
+                    guardar_resultado(editor, "Rotar")
+                    editor.reset()
 
-        elif opcion == "4":
+                elif opcion == "3":
 
-            factor = float(input("Ingrese factor brillo (ej 1.2): "))
-            editor.apply_brightness(factor)
-            contador = guardar_resultado(editor, "Brillo")
-            print("Brillo aplicado.")
+                    radio = float(input("Ingrese radio blur ayor a 0, ejemplo: 15: "))
+                    editor.apply_blur(radio)
+                    guardar_resultado(editor, "Blur")
+                    editor.reset()
 
+                elif opcion == "4":
 
-        elif opcion == "5":
+                    factor = float(input("Ingrese factor brillo (entre 0 y1 oscurecen, mayor a 1 dan brillo): "))
+                    editor.apply_brightness(factor)
+                    guardar_resultado(editor, "Brillo")
+                    editor.reset()
 
-            factor = float(input("Ingrese factor contraste (ej 1.3): "))
-            editor.apply_contrast(factor)
-            contador = guardar_resultado(editor, "Contraste")
-            print("Contraste aplicado.")
+                elif opcion == "5":
 
+                    factor = float(input("Ingrese factor contraste(entre 0 y1 gris sin contraste, mayor a 1 dan contraste : "))
+                    editor.apply_contrast(factor)
+                    guardar_resultado(editor, "Contraste")
+                    editor.reset()
 
-        elif opcion == "6":
+                elif opcion == "6":
 
-            editor.apply_mirror()
-            contador = guardar_resultado(editor, "Espejo")
-            print("Espejo aplicado.")
+                    editor.apply_mirror()
+                    guardar_resultado(editor, "Espejo")
+                    editor.reset()
 
+                elif opcion == "7":
 
-        elif opcion == "7":
+                    editor.apply_remove_background()
+                    guardar_resultado(editor, "Quitar Fondo")
+                    editor.reset()
 
-            editor.apply_remove_background()
-            contador = guardar_resultado(editor, "Quitar Fondo")
-            print("Fondo removido.")
+                elif opcion == "8":
 
+                    editor.apply_blurred_background()
+                    guardar_resultado(editor, "Fondo Borroso")
+                    editor.reset()
 
-        elif opcion == "8":
+                elif opcion == "9":
 
-            editor.apply_blurred_background()
-            contador = guardar_resultado(editor, "Fondo Borroso")
-            print("Fondo borroso aplicado.")
+                    editor.apply_autoedicion()
+                    guardar_resultado(editor, "Autoedicion")
+                    editor.reset()
 
+                elif opcion == "10":
 
-        elif opcion == "9":
+                    editor.reset()
+                    print("Volviendo al menú principal...")
+                    break
+
+                elif opcion == "0":
+
+                    return
+
+                else:
+
+                    print("Opción inválida.")
+
+        
+        # Modo Auto edicion (IA)
+        
+
+        elif modo == "2":
 
             editor.apply_autoedicion()
-            contador = guardar_resultado(editor, "Autoedicion")
-            print("Autoedición aplicada.")
-
-
-        elif opcion == "10":
-
+            guardar_resultado(editor, "IA")
             editor.reset()
-            print("Imagen reseteada.")
 
+        
+        # Filtros simultaneos 
+        
 
-        elif opcion == "0":
+        elif modo == "3":
 
-            print("Saliendo...")
+            menu = MenuEditor(editor)
+            menu.aplicar_filtros_interactivo()
+
+            guardar_resultado(editor, "EdicionPersonalizada")
+            editor.reset()
+
+        elif modo == "0":
+
             break
-
 
         else:
 
             print("Opción inválida.")
 
 
-
 if __name__ == "__main__":
     main()
-
 
 
 
